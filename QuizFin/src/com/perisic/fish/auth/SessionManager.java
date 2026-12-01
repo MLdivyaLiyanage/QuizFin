@@ -12,6 +12,9 @@ import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Properties;
 
+// ChatGPT assisted with wording the SessionManager class Javadoc below,
+// describing local session storage and remembered login.
+// The original interaction date, model and transcript are not recorded; see SOURCES.md, AI1.
 /**
  * Cookie-style sessions for the desktop app.
  * <ul>

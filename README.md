@@ -2,6 +2,38 @@
 QuizFin is a Java Swing desktop game with a Fish Memory Challenge and an optional
 general knowledge quiz followed by matching fish rounds.
 
+## Application execution flow
+
+![QuizFin application execution flow](deliverables/QuizFin_Application_Execution_Flow.png)
+
+`LoginGUI.main` creates `AppServices` and checks the saved session. A valid
+session opens the dashboard; otherwise the player signs in or creates an
+account and then signs in. Invalid credentials produce inline feedback.
+
+From the dashboard, **Quiz + Fish** opens General Quiz Setup (category,
+Easy/Medium/Hard, and 5/10/15 questions). After answering all loaded questions,
+the player selects **Play Fish Game** to start one fish round per question
+and retain the quiz points.
+**Fish Challenge** starts ten fish rounds directly, without quiz points.
+
+Each fish round loads an image, previews it for 5, 4, or 3 seconds as the
+challenge progresses, hides it, and asks how many fish the player saw.
+Clicking a digit from 0–9 or pressing its key submits the answer. Feedback
+appears before the next round starts automatically. A correct answer earns
+10 points, with a 5-point speed bonus for answering in under five seconds
+after the preview and a 5-point streak bonus from the third consecutive
+correct answer. A wrong answer earns zero and resets the streak. Failed
+fish loads offer Retry without consuming a round; failed quiz loads retain
+the setup choices.
+
+After all fish rounds, results show the final score, accuracy, and best
+streak. The application saves the completed attempt to PostgreSQL and reports
+save success or failure. Players can start a new quiz or play fish again,
+open the leaderboard, return to the dashboard, or log out. The leaderboard
+shows the top ten totals per player and mode, with All games, Quiz + Fish,
+and Fish only filters. Leaving an unfinished challenge asks for confirmation;
+logging out revokes the session and returns to sign in.
+
 The Java Swing desktop interface starts at `com.perisic.fish.peripherals.LoginGUI`.
 Login and gameplay open maximized, keeping the normal Windows title bar and
 taskbar. Restore the window to resize it; the login card stays centred in the

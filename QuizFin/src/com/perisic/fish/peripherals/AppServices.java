@@ -8,10 +8,9 @@ import com.perisic.fish.engine.QuestionSource;
 import com.perisic.fish.engine.QuizServer;
 import com.perisic.fish.engine.ScoreStore;
 
-/**
- * Composition root: the ONLY place that chooses the concrete implementations.
- * Screens get these through interfaces, so they stay decoupled and testable.
- */
+// AI assistance disclosure (OpenAI Codex, 24 November 2026): reviewed the service
+// wiring and application flow to prepare deliverables/QuizFin_Code_Process_and_AI_Report.md.
+// establish AI authorship of the existing implementation. See SOURCES.md, AI3.
 public class AppServices {
     public final QuestionSource questions;
     public final GameSource games;

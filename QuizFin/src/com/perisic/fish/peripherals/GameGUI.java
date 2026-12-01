@@ -301,6 +301,9 @@ public class GameGUI extends JFrame {
     }
 
     void showQuizResult(QuizEngine engine) {
+        // Codex-assisted explanation (24 November 2026): answering the final quiz
+        // question starts one fish round per loaded question and carries forward
+        // the quiz points. Completion, rather than a minimum score, is required.
         if (!engine.isFinished()) {
             return;
         }

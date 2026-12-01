@@ -35,6 +35,9 @@ public class QuizServer implements QuestionSource {
         return list;
     }
 
+    // ChatGPT assisted with wording the getQuestions method Javadoc below,
+    // describing question loading, parameters and exceptions.
+    // This acknowledgement covers documentation wording, not implementation authorship.
     /**
      * Fetches multiple-choice questions (blocking - call off the UI thread).
      *
