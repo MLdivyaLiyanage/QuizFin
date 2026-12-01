@@ -22,11 +22,6 @@ import com.perisic.fish.auth.AccountInfo;
  * Passwords are never stored in plain text: they are salted and hashed with
  * PasswordHasher (bcrypt, cost 12).
  *
- * Connection settings come from db.properties in the working
- * directory, then {.quizfin/db.properties}; the environment variables
- * {QUIZFIN_DB_URL}, {QUIZFIN_DB_USER} and
- * {QUIZFIN_DB_PASSWORD} win over both.
- *
  * Sessions (the "remember me" cookie) stay in the user's data folder and are
  * handled by {SessionManager}, so nothing else in the app changes.
  */
@@ -59,7 +54,7 @@ public class AuthService {
     }
 
     /**
-     * Creates the {@code users} table. A stopped
+     * Creates the users table. A stopped
      * database server must not stop the app from opening, so failures are only
      * reported and retried on the next login.
      */
@@ -174,7 +169,7 @@ public class AuthService {
 
     /**
      * Returns account identity and time metadata for a user. Returns
-     * {@code null} when the account is unknown. Never exposes the password hash.
+     * null when the account is unknown. Never exposes the password hash.
      */
     public AccountInfo accountInfo(String username) {
         try {
@@ -185,7 +180,9 @@ public class AuthService {
         }
     }
 
-    /** db.properties (working dir, then ~/.quizfin), overridable by env vars. */
+    /**
+     * Loads database settings from db.properties (working dir, then ~/.quizfin), overridable by env vars.
+     */
     private static Properties loadDbSettings() {
         Properties p = new Properties();
         Path custom = Paths.get(System.getProperty("quizfin.db.properties", "db.properties"));

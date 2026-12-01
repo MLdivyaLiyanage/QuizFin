@@ -16,7 +16,7 @@ public class QuizServer implements QuestionSource {
 
     private static final String BASE = "https://opentdb.com/";
 
-    /** Categories from OpenTDB; falls back to General Knowledge if offline. */
+    /** Categories from OpenTrivia DB; falls back to General Knowledge if offline. */
     @Override
     public List<Category> getCategories() {
         List<Category> list = new ArrayList<>();
@@ -39,7 +39,6 @@ public class QuizServer implements QuestionSource {
     // describing question loading, parameters and exceptions.
     // This acknowledgement covers documentation wording, not implementation authorship.
     /**
-     * Fetches multiple-choice questions (blocking - call off the UI thread).
      *
      * @param amount     number of questions wanted
      * @param categoryId OpenTDB category id (0 = any)

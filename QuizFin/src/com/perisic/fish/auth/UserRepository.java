@@ -12,14 +12,11 @@ import java.time.Instant;
 import java.util.Properties;
 
 /**
- * JDBC access to the PostgreSQL {@code users} table.
- *
- * <p>Every method opens and closes its own short-lived connection. Nothing is
+ * JDBC access to the PostgreSQL users table.
+ * Every method opens and closes its own short-lived connection. Nothing is
  * cached, so restarting PostgreSQL can never leave the app holding a dead
- * connection: the next login simply reconnects.</p>
- *
- * <p>Only {@link AuthService} uses this class; it is package-private on
- * purpose so passwords and hashes never leave the auth layer.</p>
+ * connection: the next login simply reconnects.
+ * purpose so passwords and hashes never leave the auth layer.
  */
 final class UserRepository {
 
@@ -61,7 +58,7 @@ final class UserRepository {
         this.password = password;
     }
 
-    /** Builds a repository from {@code db.properties} style settings. */
+    /** Builds a repository from db.properties style settings. */
     static UserRepository from(Properties db) {
         String url = value(db, "db.url", "jdbc:postgresql://localhost:5432/quizfin");
         String user = value(db, "db.user", "postgres");
@@ -91,7 +88,7 @@ final class UserRepository {
         }
     }
 
-    /** @return the account, or {@code null} when that username does not exist */
+    /** @return the account, or null when that username does not exist */
     Account find(String username) throws SQLException {
         try (Connection conn = open();
              PreparedStatement ps = conn.prepareStatement(SELECT_ROW)) {
@@ -109,7 +106,7 @@ final class UserRepository {
     }
 
     /**
-     * @return identity and time metadata for a user, or {@code null} when unknown.
+     * @return identity and time metadata for a user, or null when unknown.
      *         Passwords are deliberately not exposed.
      */
     AccountInfo accountInfo(String username) throws SQLException {

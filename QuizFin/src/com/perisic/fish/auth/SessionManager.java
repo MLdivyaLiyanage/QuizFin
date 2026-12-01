@@ -14,15 +14,13 @@ import java.util.Properties;
 
 // ChatGPT assisted with wording the SessionManager class Javadoc below,
 // describing local session storage and remembered login.
-// The original interaction date, model and transcript are not recorded; see SOURCES.md, AI1.
+// I get this comment from the ChatGPT
 /**
  * Cookie-style sessions for the desktop app.
- * <ul>
- * <li>Session table: sessions.properties keeps SHA-256(token) -> user|expiry,
- * so a read of that table alone does not reveal raw tokens.</li>
- * <li>"Client side": session.cookie holds the raw token (like a browser
- * cookie) so "Remember me" can log the player in again until it expires.</li>
- * </ul>
+ * Session table: sessions.properties keeps SHA-256(token) -> user|expiry,
+ * so a read of that table alone does not reveal raw tokens.
+ * "Client side": session.cookie holds the raw token (like a browser
+ * cookie) so "Remember me" can log the player in again until it expires.
  * Both files are local; this is not a browser cookie or a remote trust boundary.
  * Anyone who can modify both files can impersonate a local account.
  */
@@ -95,7 +93,7 @@ class SessionManager {
         deleteCookie();
     }
 
-    // ----------------------------------------------------------- helpers
+    // == helpers ==
 
     private void writeCookie(String token, String user, long expires) {
         try {

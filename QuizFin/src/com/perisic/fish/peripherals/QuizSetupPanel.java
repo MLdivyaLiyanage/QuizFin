@@ -34,7 +34,7 @@ import com.perisic.fish.engine.QuestionSource;
 import com.perisic.fish.engine.Question;
 
 /**
- * General Quiz setup: category (from OpenTDB), difficulty, number of
+ * General Quiz setup: category (from OpenTrivia DB), difficulty, number of
  * questions, then Start Quiz.
  */
 class QuizSetupPanel extends JPanel {

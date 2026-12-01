@@ -4,12 +4,12 @@ import java.util.List;
 
 /** Persistence of completed game scores and their game modes. */
 public interface ScoreStore {
+    /** Adds a score to the store. */
     void add(String player, int score);
 
-    /** @throws ScoreStorageException if the score could not be saved */
+    /** Adds a score entry to the store. */
     void add(ScoreEntry entry);
 
-    /** @throws ScoreStorageException if scores could not be read */
     List<ScoreEntry> top(int n);
 
     /** Top individual runs for one mode; null includes all modes. */

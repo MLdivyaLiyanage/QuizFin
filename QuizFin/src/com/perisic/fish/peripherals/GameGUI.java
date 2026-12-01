@@ -231,11 +231,6 @@ public class GameGUI extends JFrame {
         return chip;
     }
 
-    /**
-     * "Created 09 Nov 2026, 07:50:12 pm • Last login 09 Nov 2026, 09:21:44 pm"
-     * from the {@code created_at} and {@code last_login} columns of the users
-     * table, both shown as a real date and time.
-     */
     private String accountLine() {
         AccountInfo info = services.auth.accountInfo(player);
         if (info == null) {
@@ -356,7 +351,7 @@ public class GameGUI extends JFrame {
         setPage("board", "Leaderboard", "Fish only and Quiz + Fish scores", new LeaderboardPanel(this));
     }
 
-    // -------------------------------------------------------------- main
+    // == main ==
 
     /** Entry point for testing without login. */
     public static void main(String[] args) {

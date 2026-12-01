@@ -8,9 +8,9 @@ import com.perisic.fish.engine.QuestionSource;
 import com.perisic.fish.engine.QuizServer;
 import com.perisic.fish.engine.ScoreStore;
 
-// AI assistance disclosure (OpenAI Codex, 24 November 2026): reviewed the service
-// wiring and application flow to prepare deliverables/QuizFin_Code_Process_and_AI_Report.md.
-// establish AI authorship of the existing implementation. See SOURCES.md, AI3.
+/**
+ * Application services for the QuizFin application.
+ */
 public class AppServices {
     public final QuestionSource questions;
     public final GameSource games;
